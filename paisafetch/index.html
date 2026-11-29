@@ -14,20 +14,22 @@
     <a class="brand" href="./support/"><span class="badge" aria-hidden="true">p<b>F</b></span><span class="brand-name"><strong>PaisaFetch</strong><span>by Dhama Works</span></span></a>
     <nav class="tabs" aria-label="PaisaFetch pages"><a href="./support/">Support</a><a href="./faq/">FAQ</a><a href="./" aria-current="page">Privacy</a></nav>
   </header>
-  <div class="hero"><h1>PaisaFetch Privacy Policy</h1><p>Effective September 2026 &middot; Ledger stays on your device</p></div>
+  <div class="hero"><h1>PaisaFetch Privacy Policy</h1><p>Effective November 2026 &middot; Stored on your phone</p></div>
 
   <div class="layout">
   <nav class="toc" aria-label="Sections">
     <a href="#data">01 — What data exists</a>
     <a href="#storage">02 — Where it lives</a>
-    <a href="#messages">03 — Message parsing</a>
-    <a href="#notifications">04 — Notifications</a>
-    <a href="#export">05 — Exporting data</a>
-    <a href="#purchases">06 — Purchases</a>
-    <a href="#tracking">07 — Analytics &amp; tracking</a>
-    <a href="#children">08 — Children</a>
-    <a href="#changes">09 — Changes</a>
-    <a href="#contact">10 — Contact</a>
+    <a href="#messages">03 — Message capture</a>
+    <a href="#permissions">04 — Permissions</a>
+    <a href="#kitty-sync">05 — Kitty sync</a>
+    <a href="#notifications">06 — Notifications</a>
+    <a href="#export">07 — Exporting data</a>
+    <a href="#purchases">08 — Purchases</a>
+    <a href="#tracking">09 — Analytics &amp; tracking</a>
+    <a href="#children">10 — Children</a>
+    <a href="#changes">11 — Changes</a>
+    <a href="#contact">12 — Contact</a>
   </nav>
 
   <main>
@@ -35,61 +37,87 @@
 
     <div class="promise">
       <div class="glyph">§</div>
-      <p>PaisaFetch has no server, no account system, and no login. Nobody at PaisaFetch — including the developer — can see your transactions, your balances, or your messages. There is nothing to see: it never leaves your device unless you personally export and share it.</p>
+      <p>PaisaFetch has no server, no account system, and no login. Nobody at PaisaFetch — including the developer — can see your transactions, your balances, or your messages. Your data leaves your phone only when you choose: an export you share, a Kitty sync with a friend, or your phone's own backup.</p>
     </div>
 
     <section id="data">
       <div class="section-head"><span class="num">01</span><h2>What data exists</h2></div>
-      <p>The app stores what you type or import into it: expense and income entries, categories, banks, budgets, Kitty (split-expense) groups, Commitments entries, and the regex rules you write to parse bank messages. None of it is collected by PaisaFetch — it's created by you, for you.</p>
-      <div class="kv">
-        <dt>Financial records</dt><dd>Amounts, dates, categories, notes, banks, payment modes</dd>
-        <dt>Group data</dt><dd>Split-expense participants and settlements you name yourself</dd>
-        <dt>Automation rules</dt><dd>The message-parsing patterns you author, stored locally</dd>
-      </div>
+      <p>The app stores what you type, capture or import into it. None of it is collected by PaisaFetch — it's created by you, for you.</p>
+      <dl class="kv">
+        <dt>Financial records</dt><dd>Amounts, dates, categories, notes, banks, payment modes, commitments and regular items</dd>
+        <dt>Group data</dt><dd>Kitty groups, the people you name in them, shared expenses and settlements</dd>
+        <dt>Message text</dt><dd>The text of a bank message an entry was captured from, kept for 7 days by default and then deleted (you can change this in Settings)</dd>
+        <dt>Receipt photos</dt><dd>Photos you take or pick for an expense</dd>
+        <dt>Automation rules</dt><dd>The message-parsing patterns and aliases you set up</dd>
+        <dt>Capture log</dt><dd>Android only: a short log of recent captures, described in section 03</dd>
+      </dl>
     </section>
 
     <section id="storage">
       <div class="section-head"><span class="num">02</span><h2>Where it lives</h2></div>
-      <p>Everything is stored on-device — using Apple's own SwiftData framework on iPhone, and a local database on Android — the same private storage every well-behaved app uses for its own files. There is no PaisaFetch server, no cloud sync, and no backend anywhere. If you delete the app, the ledger goes with it.</p>
+      <p>Everything is stored on your device — in Apple's SwiftData on iPhone, and in a local database and the app's private files on Android. There is no PaisaFetch server, no cloud sync, and no backend anywhere. If you delete the app, the ledger goes with it.</p>
+      <p>On iPhone, the home screen widget reads the same on-device store so it can show your monthly numbers. If your phone's own backup is switched on (iCloud Backup on iPhone, Google backup on Android), it can include PaisaFetch's data the same way it includes other apps'. That backup is run and encrypted by Apple or Google under your account, not by PaisaFetch.</p>
     </section>
 
     <section id="messages">
-      <div class="section-head"><span class="num">03</span><h2>Message parsing</h2></div>
-      <p>PaisaFetch can turn a bank SMS or notification into a transaction automatically. On iPhone, this happens only through a Shortcuts automation that <em>you</em> build and run on your own device — PaisaFetch never reads your Messages app or runs in the background. On Android, you can share any message text into the app directly (the same as sharing to any other app), or turn on an optional notification-reading permission scoped to your phone's default SMS app only — every other app's notifications, including WhatsApp and banking apps, are ignored outright and never read. Either way, message text is parsed on-device the instant it's handed over, and discarded once the transaction is logged.</p>
+      <div class="section-head"><span class="num">03</span><h2>Message capture</h2></div>
+      <p><strong>iPhone.</strong> PaisaFetch never reads your Messages app or your notifications, and doesn't run in the background to do so. A message is only read when a Shortcuts automation that <em>you</em> build hands its text to the app.</p>
+      <p><strong>Android.</strong> You can share any message text into the app directly. You can also turn on automatic capture, which uses Android's Notification access permission (granted in your phone's settings, and switchable off in the app). PaisaFetch never asks for SMS permission. With capture on, it looks at notifications from your apps and only acts on ones that contain an amount; everything else is ignored and not stored. A few apps, such as Google Search, Google News, LinkedIn and YouTube, are skipped entirely.</p>
+      <p>When a message becomes an entry, its text is kept with that entry for 7 days by default so you can check it, then deleted; the amount, date and category stay. If the same message arrives twice (say, from your SMS app and a caller-ID app), the extra copy is kept for the same period so you can review it. Android also keeps a capture log of notifications that contained an amount — source app, sender, time and up to 400 characters of text — for 7 days, at most 200 items, and you can clear it in Settings. All of this happens on your phone.</p>
+    </section>
+
+    <section id="permissions">
+      <div class="section-head"><span class="num">04</span><h2>Permissions</h2></div>
+      <p>Each permission is asked for only when you use the feature that needs it:</p>
+      <dl class="kv">
+        <dt>Notifications</dt><dd>Spend alerts, trip reminders and, on Android, capture alerts</dd>
+        <dt>Microphone &amp; speech</dt><dd>Voice entry. Your phone's own speech recognition turns speech into text; depending on the phone, Apple or Google may process that audio. PaisaFetch doesn't record or keep it.</dd>
+        <dt>Camera</dt><dd>Scanning a Kitty QR code and taking receipt photos. The receipt total is read on-device.</dd>
+        <dt>Photos</dt><dd>Only the receipt photos you pick; no access to the rest of your library</dd>
+        <dt>Local network &amp; Wi-Fi</dt><dd>Finding a friend's phone nearby for Kitty sync. Not used for location.</dd>
+        <dt>Alarms &amp; restart</dt><dd>Android: timing trip-end reminders and setting them up again after a reboot</dd>
+      </dl>
+      <p>PaisaFetch doesn't use your contacts, location, or Face ID.</p>
+    </section>
+
+    <section id="kitty-sync">
+      <div class="section-head"><span class="num">05</span><h2>Kitty sync</h2></div>
+      <p>To share a Kitty with a friend, you can sync phone-to-phone over the same Wi-Fi network, scan a QR code, or send a Kitty file. Nearby sync connects the two phones directly, only while the sync screen is open, and the data is encrypted end to end; no server is involved. A Kitty file is shared through whichever app you choose, such as a messenger, so that app carries it. What's shared is that Kitty's group, its members and its expenses — nothing else from your ledger.</p>
     </section>
 
     <section id="notifications">
-      <div class="section-head"><span class="num">04</span><h2>Notifications</h2></div>
-      <p>Spend-threshold alerts and trip-end reminders are local notifications, scheduled and delivered entirely on your device via Apple's own notification framework. Nothing is sent to a push server to trigger them, because there isn't one.</p>
+      <div class="section-head"><span class="num">06</span><h2>Notifications</h2></div>
+      <p>Spend-threshold alerts, trip-end reminders and, on Android, "auto-logged" and "possible duplicate" capture alerts are local notifications, scheduled and delivered entirely on your device. Nothing is sent to a push server to trigger them, because there isn't one.</p>
     </section>
 
     <section id="export">
-      <div class="section-head"><span class="num">05</span><h2>Exporting your data</h2></div>
-      <p>Settings → Manage Data lets you export everything to a JSON file, entirely at your own request. That file is yours from the moment it's created — PaisaFetch has no visibility into where you save it, who you send it to, or what becomes of it afterward. Importing works the same way, in reverse.</p>
+      <div class="section-head"><span class="num">07</span><h2>Exporting your data</h2></div>
+      <p>Settings → Manage Data lets you export your data to a JSON file, entirely at your own request; you choose which sections go in. Captured message text isn't included. That file is yours from the moment it's created — PaisaFetch has no visibility into where you save it, who you send it to, or what becomes of it afterward. Importing works the same way, in reverse.</p>
     </section>
 
     <section id="purchases">
-      <div class="section-head"><span class="num">06</span><h2>Purchases</h2></div>
-      <p>PaisaFetch Pro, where offered, is handled entirely by Apple's StoreKit on iPhone and Google Play's Billing system on Android — your platform's own purchase system. PaisaFetch never sees or stores your payment details — only a yes/no record of whether the purchase was made, checked against the platform's own systems.</p>
+      <div class="section-head"><span class="num">08</span><h2>Purchases</h2></div>
+      <p>Paisa+, where offered, is handled entirely by Apple's App Store on iPhone and Google Play on Android — your platform's own purchase system. PaisaFetch never sees or stores your payment details, and has no server of its own for purchases: the app only asks Apple or Google whether you have an active purchase.</p>
     </section>
 
     <section id="tracking">
-      <div class="section-head"><span class="num">07</span><h2>Analytics &amp; tracking</h2></div>
-      <p>None. No analytics SDK, no crash reporting service, no advertising network, no third party of any kind is integrated into PaisaFetch. Nothing about your usage is measured, and nothing is shared, sold, or used for tracking across apps or websites.</p>
+      <div class="section-head"><span class="num">09</span><h2>Analytics &amp; tracking</h2></div>
+      <p>PaisaFetch has no analytics SDK, no crash reporting service and no advertising network. Nothing is shared, sold, or used for tracking across apps or websites.</p>
+      <p>One exception on Android: receipt and QR scanning use Google's ML Kit library, which reads the image on your phone. ML Kit itself sends Google basic diagnostics, such as device model, OS version and how the scanner performed. Your photos, receipts and ledger are never part of that.</p>
     </section>
 
     <section id="children">
-      <div class="section-head"><span class="num">08</span><h2>Children's privacy</h2></div>
+      <div class="section-head"><span class="num">10</span><h2>Children's privacy</h2></div>
       <p>PaisaFetch isn't directed at children, but the point is somewhat moot: since nothing is collected from anyone, of any age, there is no children's data to protect beyond what already applies to every user above.</p>
     </section>
 
     <section id="changes">
-      <div class="section-head"><span class="num">09</span><h2>Changes to this policy</h2></div>
+      <div class="section-head"><span class="num">11</span><h2>Changes to this policy</h2></div>
       <p>If PaisaFetch's data practices ever change — say, an optional cloud-sync feature is added later — this page will be updated first, with a new effective date above, before that feature ships.</p>
     </section>
 
     <section id="contact">
-      <div class="section-head"><span class="num">10</span><h2>Contact</h2></div>
+      <div class="section-head"><span class="num">12</span><h2>Contact</h2></div>
       <p>Questions about this policy or the app can be sent to <a href="mailto:gauravdhama7426@gmail.com" style="color:var(--accent)">gauravdhama7426@gmail.com</a>.</p>
     </section>
   </main>

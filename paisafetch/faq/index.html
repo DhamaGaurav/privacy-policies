@@ -75,7 +75,7 @@
 
     <section id="auto-capture">
       <div class="section-head"><span class="num">04</span><h2>How does automatic SMS capture work?</h2><span class="platform">Android only</span></div>
-      <p>Turn it on in Settings → Auto-Log SMS. It reads notification text app-wide — your messaging app, and anything else that reposts the same SMS, like a caller-ID app — but only ever <em>acts</em> on text that looks like a real bank transaction. Everything else (WhatsApp, personal chats, anything it doesn't recognize) is silently ignored, never logged, never stored. It needs one-time notification access, granted in your phone's system settings, not inside the app.</p>
+      <p>Turn it on in Settings → Auto-Log SMS. It reads notification text app-wide — your messaging app, and anything else that reposts the same SMS, like a caller-ID app — but only ever <em>acts</em> on text that contains an amount. Everything else (personal chats, anything without an amount) is ignored and never stored. Notifications with an amount appear in a short capture log for 7 days, which you can clear in Settings. It needs one-time notification access, granted in your phone's system settings, not inside the app.</p>
       <p>There's no equivalent on iPhone — Apple doesn't allow an app to read other apps' notifications in the background. See Siri Shortcuts below for the iPhone way to get the same result.</p>
     </section>
 
@@ -132,7 +132,7 @@
 
     <section id="privacy">
       <div class="section-head"><span class="num">13</span><h2>Where does my data actually live?</h2></div>
-      <p>On your device only, on both platforms. No PaisaFetch server exists to send it to. Full details — including exactly what automatic SMS capture reads and ignores — are in the <a href="https://dhamagaurav.github.io/privacy-policies/paisafetch/" style="color:var(--accent)">privacy policy</a>.</p>
+      <p>On your device, on both platforms, plus your phone's own iCloud or Google backup if you have it switched on. No PaisaFetch server exists to send it to. Full details — including exactly what automatic SMS capture reads and ignores — are in the <a href="https://dhamagaurav.github.io/privacy-policies/paisafetch/" style="color:var(--accent)">privacy policy</a>.</p>
     </section>
 
     <section id="contact">
