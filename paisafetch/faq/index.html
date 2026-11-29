@@ -4,331 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PaisaFetch FAQ</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
-
-  :root {
-    --ink: #1B2420;
-    --ink-soft: #3D4A44;
-    --muted: #6E7871;
-    --paper: #F6F4EE;
-    --paper-raised: #FFFFFF;
-    --line: #DBD6C6;
-    --accent: #2B6E63;
-    --accent-soft: #E4EEEA;
-    --tag-ink: #FFFFFF;
-    color-scheme: light dark;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #E9EBE6;
-      --ink-soft: #C4CBC4;
-      --muted: #92978E;
-      --paper: #13181A;
-      --paper-raised: #1B2123;
-      --line: #2B3230;
-      --accent: #74C2B2;
-      --accent-soft: #1E2E2A;
-      --tag-ink: #0F1513;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --ink: #E9EBE6;
-    --ink-soft: #C4CBC4;
-    --muted: #92978E;
-    --paper: #13181A;
-    --paper-raised: #1B2123;
-    --line: #2B3230;
-    --accent: #74C2B2;
-    --accent-soft: #1E2E2A;
-    --tag-ink: #0F1513;
-  }
-
-  * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-  }
-
-  body {
-    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  img[src=""], img:not([src]) { display: none; }
-
-  .wrap {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 56px 24px 96px;
-    display: grid;
-    grid-template-columns: 220px minmax(0, 680px);
-    gap: 56px;
-    justify-content: center;
-  }
-
-  header.masthead {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 8px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
-    background: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--tag-ink);
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-
-  .brand h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: 26px;
-    margin: 0;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-
-  .brand p {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 13.5px;
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .stamp {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 100px;
-    padding: 6px 14px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  nav.toc {
-    position: sticky;
-    top: 40px;
-    max-height: calc(100vh - 80px);
-    overflow-y: auto;
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-  }
-
-  nav.toc .toc-group {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  nav.toc .toc-label {
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 10.5px;
-    padding: 7px 0 3px 12px;
-  }
-
-  nav.toc a {
-    color: var(--muted);
-    text-decoration: none;
-    padding: 6px 0;
-    border-left: 2px solid transparent;
-    padding-left: 12px;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  nav.toc a:hover, nav.toc a:focus-visible {
-    color: var(--accent);
-    border-left-color: var(--accent);
-  }
-
-  main {
-    min-width: 0;
-  }
-
-  .lede {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    font-weight: 400;
-    line-height: 1.45;
-    color: var(--ink);
-    margin: 0 0 40px;
-    text-wrap: balance;
-  }
-
-  .lede strong { color: var(--accent); font-weight: 600; }
-
-  .promise {
-    background: var(--accent-soft);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin: 0 0 48px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  .promise .glyph {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    color: var(--accent);
-    line-height: 1;
-    margin-top: 2px;
-  }
-
-  .promise p {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--ink-soft);
-  }
-
-  .group-head {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin: 48px 0 4px;
-  }
-
-  .group-head:first-of-type { margin-top: 0; }
-
-  section {
-    padding: 28px 0;
-    border-bottom: 1px solid var(--line);
-    scroll-margin-top: 24px;
-  }
-
-  section:last-of-type { border-bottom: none; }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-
-  .num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-  }
-
-  h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: 19px;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-
-  .platform {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 100px;
-    padding: 3px 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    white-space: nowrap;
-  }
-
-  p { color: var(--ink-soft); margin: 0 0 14px; max-width: 62ch; }
-  p:last-child { margin-bottom: 0; }
-
-  ul {
-    margin: 0 0 14px;
-    padding-left: 20px;
-    color: var(--ink-soft);
-    max-width: 62ch;
-  }
-  li { margin-bottom: 6px; }
-
-  code {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.9em;
-    background: var(--accent-soft);
-    padding: 2px 6px;
-    border-radius: 5px;
-    color: var(--ink);
-  }
-
-  footer {
-    grid-column: 1 / -1;
-    margin-top: 24px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  footer a { color: var(--accent); }
-
-  ::selection { background: var(--accent); color: var(--tag-ink); }
-
-  /* Kept last on purpose — a same-specificity override earlier in the sheet gets beaten by
-     source order alone once the base (unconditional) nav.toc/.wrap rules come after it, media
-     query or not. This has to stay the final word. */
-  @media (max-width: 880px) {
-    .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 20px 72px; }
-    nav.toc { display: none; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../playful.css">
 </head>
-<body>
+<body class="mood-exp">
 <div class="wrap">
-  <header class="masthead">
-    <div class="brand">
-      <div class="mark">₹</div>
-      <div>
-        <h1>PaisaFetch FAQ</h1>
-        <p>Questions people actually ask &middot; iPhone &amp; Android</p>
-      </div>
-    </div>
-    <div class="stamp">Updated September 2026</div>
+  <header class="top">
+    <a class="brand" href="../support/"><span class="badge" aria-hidden="true">p<b>F</b></span><span class="brand-name"><strong>PaisaFetch</strong><span>by Dhama Works</span></span></a>
+    <nav class="tabs" aria-label="PaisaFetch pages"><a href="../support/">Support</a><a href="./" aria-current="page">FAQ</a><a href="../">Privacy</a></nav>
   </header>
+  <div class="hero"><h1>PaisaFetch FAQ</h1><p>Questions people actually ask &middot; iPhone &amp; Android &middot; Updated September 2026</p></div>
 
+  <div class="layout">
   <nav class="toc" aria-label="Sections">
     <div class="toc-group">
       <div class="toc-label">Basics</div>
@@ -366,7 +54,7 @@
       <p>PaisaFetch is one app built twice — an iPhone version and an Android version, kept feature-equivalent where the platforms allow it. Where they genuinely can't (Apple and Google don't offer the same automation hooks), each question below says so plainly instead of pretending they're identical.</p>
     </div>
 
-    <div class="group-head">Basics</div>
+    <div class="group-head g-inc">Basics</div>
 
     <section id="what-is-it">
       <div class="section-head"><span class="num">01</span><h2>What is PaisaFetch?</h2></div>
@@ -383,7 +71,7 @@
       <p>Yes. There's no subscription wall on the core ledger. Where a paid tier exists, it's handled entirely through Apple's StoreKit on iPhone or Google Play's Billing on Android — your platform's own purchase system. See the <a href="https://dhamagaurav.github.io/privacy-policies/paisafetch/" style="color:var(--accent)">privacy policy</a> for exactly what that does and doesn't share.</p>
     </section>
 
-    <div class="group-head">Logging</div>
+    <div class="group-head g-exp">Logging</div>
 
     <section id="auto-capture">
       <div class="section-head"><span class="num">04</span><h2>How does automatic SMS capture work?</h2><span class="platform">Android only</span></div>
@@ -418,7 +106,7 @@
       <p><span class="platform">Android only</span> — automatic SMS capture goes a step further: if the exact same message gets captured more than once — your messaging app <em>and</em> a caller-ID app both notifying you about the same SMS, for instance — it's never logged as two separate entries in the first place. The first capture becomes a real entry immediately; any repost attaches to that entry instead, showing as "N extra captures — tap to review." Opening it shows each capture's source app, sender, and time, and lets you keep just the original, keep specific ones, or keep all of them as separate entries — whatever you don't keep is simply discarded, never guessed at.</p>
     </section>
 
-    <div class="group-head">Features</div>
+    <div class="group-head g-kit">Features</div>
 
     <section id="kitty">
       <div class="section-head"><span class="num">09</span><h2>How does Kitty (splitting expenses) work?</h2></div>
@@ -435,7 +123,7 @@
       <p>How much of your income you're keeping versus spending, for the current month — split into Fixed and Daily spend, with a Spend vs Actual comparison so you can see whether you're on pace. It's calculated entirely from what you've logged; nothing is estimated or pulled from anywhere else.</p>
     </section>
 
-    <div class="group-head">Data</div>
+    <div class="group-head g-set">Data</div>
 
     <section id="export">
       <div class="section-head"><span class="num">12</span><h2>How do I back up my data or move to a new phone?</h2></div>
@@ -452,6 +140,7 @@
       <p>Message <a href="mailto:gauravdhama7426@gmail.com" style="color:var(--accent)">gauravdhama7426@gmail.com</a> directly — that goes straight to the person who builds the app, not a support queue. Mention which platform you're on if it's platform-specific.</p>
     </section>
   </main>
+  </div>
 
   <footer>
     <span>PaisaFetch — an on-device personal finance ledger</span>
