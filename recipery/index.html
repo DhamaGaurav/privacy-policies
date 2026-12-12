@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipery Privacy Policy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink: #1B2420;
+    --ink-soft: #3D4A44;
+    --muted: #6E7871;
+    --paper: #F6F4EE;
+    --paper-raised: #FFFFFF;
+    --line: #DBD6C6;
+    --accent: #C2410C;
+    --accent-soft: #FDE8DE;
+    --tag-ink: #FFFFFF;
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #E9EBE6;
+      --ink-soft: #C4CBC4;
+      --muted: #92978E;
+      --paper: #13181A;
+      --paper-raised: #1B2123;
+      --line: #2B3230;
+      --accent: #FF7A45;
+      --accent-soft: #3A1D10;
+      --tag-ink: #0F1513;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #E9EBE6;
+    --ink-soft: #C4CBC4;
+    --muted: #92978E;
+    --paper: #13181A;
+    --paper-raised: #1B2123;
+    --line: #2B3230;
+    --accent: #FF7A45;
+    --accent-soft: #3A1D10;
+    --tag-ink: #0F1513;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  img[src=""], img:not([src]) { display: none; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 680px);
+    gap: 56px;
+    justify-content: center;
+  }
+
+  header.masthead {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tag-ink);
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .stamp {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    padding: 6px 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  nav.toc {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  nav.toc a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 0;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  nav.toc a:hover, nav.toc a:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  .lede {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 40px;
+    text-wrap: balance;
+  }
+
+  .lede strong { color: var(--accent); font-weight: 600; }
+
+  .promise {
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 0 0 48px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .promise .glyph {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--accent);
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .promise p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  section {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 21px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  p { color: var(--ink-soft); margin: 0 0 14px; max-width: 62ch; }
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+  li { margin-bottom: 6px; }
+
+  .kv {
+    margin-top: 18px;
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 150px) 1fr;
+    gap: 8px 20px;
+    font-size: 14px;
+  }
+  .kv dt {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-top: 2px;
+  }
+  .kv dd { margin: 0; color: var(--ink-soft); }
+
+  footer {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--accent); }
+
+  ::selection { background: var(--accent); color: var(--tag-ink); }
+
+  /* Kept last on purpose — a same-specificity override earlier in the sheet gets beaten by
+     source order alone once the base (unconditional) nav.toc/.wrap rules come after it, media
+     query or not. This has to stay the final word. */
+  @media (max-width: 880px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 20px 72px; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <div class="mark">R</div>
+      <div>
+        <h1>Recipery Privacy Policy</h1>
+        <p>Effective December 2026</p>
+      </div>
+    </div>
+    <div class="stamp">Your recipes stay on your device</div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#data">01 — What data exists</a>
+    <a href="#storage">02 — Where it lives</a>
+    <a href="#camera">03 — Camera &amp; photos</a>
+    <a href="#reminders">04 — Reminders &amp; timers</a>
+    <a href="#sharing">05 — Sharing &amp; backup</a>
+    <a href="#purchases">06 — Purchases</a>
+    <a href="#tracking">07 — Analytics &amp; tracking</a>
+    <a href="#children">08 — Children</a>
+    <a href="#changes">09 — Changes</a>
+    <a href="#contact">10 — Contact</a>
+  </nav>
+
+  <main>
+    <p class="lede">Recipery keeps your recipes, cooking notes and shopping list. This policy is short because the answer to almost every privacy question is the same: <strong>it stays on your phone.</strong></p>
+
+    <div class="promise">
+      <div class="glyph">§</div>
+      <p>Recipery has no server, no account and no login. Nobody at Dhama Works, including the developer, can see your recipes, photos or cooking history. The app makes no network connections of its own.</p>
+    </div>
+
+    <section id="data">
+      <div class="section-head"><span class="num">01</span><h2>What data exists</h2></div>
+      <p>The app stores what you create or choose while using it. None of it is collected by Dhama Works.</p>
+      <div class="kv">
+        <dt>Recipes</dt><dd>Names, categories, servings, ingredients, steps, notes, and the version history (branches) of each recipe</dd>
+        <dt>Cooking history</dt><dd>When you cooked a version, your feedback and any notes you add</dd>
+        <dt>Photos</dt><dd>Dish or recipe photos you take or choose from your library</dd>
+        <dt>Shopping list and kitchen</dt><dd>Items you add to the shopping list and the ingredients you mark as in your kitchen</dd>
+        <dt>Settings</dt><dd>Appearance, calorie range, reminder preferences, and cooking progress, stored on-device only</dd>
+      </div>
+    </section>
+
+    <section id="storage">
+      <div class="section-head"><span class="num">02</span><h2>Where it lives</h2></div>
+      <p>Everything is stored on your iPhone, using Apple's SwiftData framework for recipes and history and the app's own storage for photos. There is no Recipery server, no cloud sync and no backend. If you delete the app, your data goes with it, unless you have exported a backup first.</p>
+    </section>
+
+    <section id="camera">
+      <div class="section-head"><span class="num">03</span><h2>Camera &amp; photos</h2></div>
+      <p>The camera is used only when you tap to take a dish photo, and photos are chosen from your library only when you pick them. Photos are saved inside the app on your device. Recipery does not upload them, and does not read them for any purpose other than showing them back to you.</p>
+    </section>
+
+    <section id="reminders">
+      <div class="section-head"><span class="num">04</span><h2>Reminders &amp; timers</h2></div>
+      <p>Cooking timers, rest timers and the Live Activity on your lock screen are scheduled and shown by your phone itself. Recipery sends nothing to a notification server. Calorie figures are estimates calculated on-device from the ingredients you enter.</p>
+    </section>
+
+    <section id="sharing">
+      <div class="section-head"><span class="num">05</span><h2>Sharing &amp; backup</h2></div>
+      <p>Sharing happens only when you choose it. The shopping list can be sent through the iOS share sheet, and a backup can be exported to a file you save. Recipery does not choose where those go or see what happens to them afterward. A backup contains your recipes and photos, so keep it somewhere you trust.</p>
+    </section>
+
+    <section id="purchases">
+      <div class="section-head"><span class="num">06</span><h2>Purchases</h2></div>
+      <p>If Recipery offers an optional paid upgrade, the purchase is handled entirely by Apple's App Store. Recipery never sees your payment details.</p>
+    </section>
+
+    <section id="tracking">
+      <div class="section-head"><span class="num">07</span><h2>Analytics &amp; tracking</h2></div>
+      <p>None. No analytics SDK, no crash reporting service, no advertising network and no third party of any kind is included in Recipery. Nothing about your use is measured, and nothing is shared, sold or used to track you across apps or websites.</p>
+    </section>
+
+    <section id="children">
+      <div class="section-head"><span class="num">08</span><h2>Children's privacy</h2></div>
+      <p>Recipery does not collect personal information from anyone, of any age, so there is no children's data to protect beyond what already applies to every user above.</p>
+    </section>
+
+    <section id="changes">
+      <div class="section-head"><span class="num">09</span><h2>Changes to this policy</h2></div>
+      <p>If Recipery's data practices change, for example if a sync feature is added later, this page will be updated first, with a new effective date above, before that feature ships.</p>
+    </section>
+
+    <section id="contact">
+      <div class="section-head"><span class="num">10</span><h2>Contact</h2></div>
+      <p>Questions about this policy can be sent to <a href="mailto:hellodhamaworks@gmail.com">hellodhamaworks@gmail.com</a> or through the Support page.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Recipery — recipes, versions and cooking notes</span>
+    <span>No account. No cloud. No tracking.</span>
+  </footer>
+</div>
+</body>
+</html>
